@@ -1,6 +1,6 @@
 # C++ Learning
 
-**This repository contains my learning and pracctie projects.**
+**This repository contains my learning and practice projects.**
 
 **Most of these projects were created to improve my C++ programming skills.**
 **They are experimental training projects, so the code may not always follow best practises.**
