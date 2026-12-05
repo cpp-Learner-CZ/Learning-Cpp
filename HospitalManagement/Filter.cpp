@@ -15,7 +15,7 @@ namespace filter {
 			{
 				if (patients[i].getAge() > 18)
 				{
-					patients[i].showPatientINFO();
+					patients[i].showPatientInfo();
 				}
 			}
 		}
@@ -26,7 +26,7 @@ namespace filter {
 			{
 				if (patients[i].getDepartment() == Department::Cardiology)
 				{
-					patients[i].showPatientINFO();
+					patients[i].showPatientInfo();
 				}
 			}
 		}
@@ -37,7 +37,7 @@ namespace filter {
 			{
 				if (patients[i].getStatus() == Status::New)
 				{
-					patients[i].showPatientINFO();
+					patients[i].showPatientInfo();
 				}
 			}
 		}
@@ -48,7 +48,7 @@ namespace filter {
 			{
 				if (patients[i].getStatus() == Status::Critical)
 				{
-					patients[i].showPatientINFO();
+					patients[i].showPatientInfo();
 				}
 			}
 		}
@@ -68,7 +68,7 @@ namespace filter {
 		case 3:
 			filterActions::statusIsNew(patients);
 			break;
-		
+
 		case 4:
 			filterActions::statusIsCritical(patients);
 			break;

@@ -21,7 +21,7 @@ namespace writeInput {
 }
 
 namespace verify {
-	bool intEqualZero(const int integer) {
+	bool isNumberZero(const int integer) {
 		if (integer == 0)
 		{
 			return true;
@@ -29,7 +29,7 @@ namespace verify {
 		return false;
 	}
 
-	bool IDExist(const int checkID, const std::vector<Patient>& patients) {
+	bool idExists(const int checkID, const std::vector<Patient>& patients) {
 		for (size_t i = 0; i < patients.size(); i++)
 		{
 			if (checkID == patients[i].getID())
@@ -40,7 +40,7 @@ namespace verify {
 		return false;
 	}
 
-	bool nameExist(const std::string& checkName, const std::vector<Patient>& patients) {
+	bool isNameTaken(const std::string& checkName, const std::vector<Patient>& patients) {
 		for (size_t i = 0; i < patients.size(); i++)
 		{
 			if (checkName == patients[i].getName())
@@ -62,7 +62,7 @@ namespace verify {
 		return false;
 	}
 
-	bool departmentValidInt1To4(const int& intValid) {
+	bool isValidDepartment1To4(const int& intValid) {
 		if (intValid != 0 && intValid <= 4)
 		{
 			return true;

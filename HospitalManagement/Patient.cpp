@@ -42,7 +42,7 @@ std::string Patient::getDateOfAdmission() const {
 	return this->dateOfAdmission;
 }
 
-void Patient::showPatientINFO() const {
+void Patient::showPatientInfo() const {
 	std::println("ID: {}", this->ID);
 	std::println("Name: {}", this->name);
 	std::println("Age: {}", this->age);

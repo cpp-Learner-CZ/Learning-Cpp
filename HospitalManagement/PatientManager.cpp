@@ -71,14 +71,14 @@ namespace addPatient {
 			writeInput::writeInt(intDepartment, "Department");
 
 			// Check if intDepartment is not between 1 and 4
-			if (!verify::departmentValidInt1To4(intDepartment))
+			if (!verify::isValidDepartment1To4(intDepartment))
 			{
 				std::cerr << errors::wrongNumber1to4;
 				logList.emplace_back(logs::logWrongNumber1to4);
 				continue;
 			}
 
-		} while (!verify::departmentValidInt1To4(intDepartment));
+		} while (!verify::isValidDepartment1To4(intDepartment));
 
 		addDepartment = enumActions::intToDepartment(intDepartment);
 
@@ -90,14 +90,14 @@ namespace addPatient {
 		std::print("ID: ");
 		writeInput::writeInt(addID, "ID");
 
-		if (verify::intEqualZero(addID))
+		if (verify::isNumberZero(addID))
 		{
 			std::cerr << errors::IDIsZero;
 			logList.emplace_back(logs::logIDIsZero);
 			return;
 		}
 
-		if (verify::IDExist(addID, patients))
+		if (verify::idExists(addID, patients))
 		{
 			std::cerr << errors::duplicateID;
 			logList.emplace_back(logs::logDuplicateID);
@@ -107,7 +107,7 @@ namespace addPatient {
 		std::print("Name: ");
 		std::getline(std::cin >> std::ws, addName);
 
-		if (verify::nameExist(addName, patients))
+		if (verify::isNameTaken(addName, patients))
 		{
 			std::cerr << errors::nameAlredyExist;
 			logList.emplace_back(logs::logNameAlredyExist);
@@ -117,7 +117,7 @@ namespace addPatient {
 		std::print("Age: ");
 		writeInput::writeInt(addAge, "Age");
 
-		if (verify::intEqualZero(addAge))
+		if (verify::isNumberZero(addAge))
 		{
 			std::cerr << errors::ageIsZero;
 			logList.emplace_back(logs::logAgeIsZero);
@@ -138,7 +138,7 @@ namespace editPatient {
 		std::print("Enter new name: ");
 		std::getline(std::cin >> std::ws, editName);
 
-		if (verify::nameExist(editName, patients))
+		if (verify::isNameTaken(editName, patients))
 		{
 			std::cerr << errors::nameAlredyExist;
 			logList.emplace_back(logs::logNameAlredyExist);
@@ -184,7 +184,7 @@ namespace editPatient {
 		std::println("=== Edit patient ===");
 		std::print("ID: ");
 		writeInput::writeInt(chooseEditID, "ID");
-		if (!verify::IDExist(chooseEditID, patients))
+		if (!verify::idExists(chooseEditID, patients))
 		{
 			std::cerr << errors::IDdoesntFound;
 			logList.emplace_back(logs::logIDdoesntFound);
@@ -197,7 +197,7 @@ namespace editPatient {
 			if (patients[i].getID() == chooseEditID)
 			{
 				index = i;
-				patients[i].showPatientINFO();
+				patients[i].showPatientInfo();
 				std::println(" - - - - - - - - - - - - - - -");
 				std::println("==============================");
 			}
@@ -227,7 +227,7 @@ namespace removePatient {
 		{
 			if (patients[i].getID() == remID)
 			{
-				patients[i].showPatientINFO();
+				patients[i].showPatientInfo();
 				patientIndex = i;
 			}
 		}
@@ -253,7 +253,7 @@ namespace removePatient {
 		std::print("Patient ID: ");
 		writeInput::writeInt(remID, "Patient ID");
 
-		if (!verify::IDExist(remID, patients))
+		if (!verify::idExists(remID, patients))
 		{
 			std::cerr << errors::IDdoesntFound;
 			logList.emplace_back(logs::logIDdoesntFound);
@@ -273,14 +273,14 @@ namespace searchPatient {
 		std::print("ID: ");
 		writeInput::writeInt(IDSearch, "ID");
 
-		if (verify::intEqualZero(IDSearch))
+		if (verify::isNumberZero(IDSearch))
 		{
 			std::cerr << errors::IDIsZero;
 			logList.emplace_back(logs::logIDIsZero);
 			return;
 		}
 
-		if (!verify::IDExist(IDSearch, patients))
+		if (!verify::idExists(IDSearch, patients))
 		{
 			std::cerr << errors::IDdoesntFound;
 			logList.emplace_back(logs::logIDdoesntFound);
@@ -291,7 +291,7 @@ namespace searchPatient {
 		{
 			if (patients[i].getID() == IDSearch)
 			{
-				patients[i].showPatientINFO();
+				patients[i].showPatientInfo();
 			}
 		}
 	}
@@ -301,7 +301,7 @@ namespace searchPatient {
 		std::print("Name: ");
 		std::getline(std::cin >> std::ws, nameSearch);
 
-		if (!verify::nameExist(nameSearch, patients))
+		if (!verify::isNameTaken(nameSearch, patients))
 		{
 			std::cerr << errors::nameDoesntExist;
 			logList.emplace_back(logs::logNameDoesntExist);
@@ -312,7 +312,7 @@ namespace searchPatient {
 		{
 			if (patients[i].getName() == nameSearch)
 			{
-				patients[i].showPatientINFO();
+				patients[i].showPatientInfo();
 			}
 		}
 	}
@@ -360,7 +360,7 @@ void showPatients(std::vector<Patient>& patients) {
 
 	for (size_t i = 0; i < patients.size(); i++)
 	{
-		patients[i].showPatientINFO();
+		patients[i].showPatientInfo();
 		std::println("==============================\n");
 	}
 }

@@ -6,13 +6,13 @@ namespace writeInput {
 }
 
 namespace verify {
-	bool intEqualZero(const int integer);
+	bool isNumberZero(const int integer);
 
-	bool IDExist(const int checkID, const std::vector<Patient>& patients);
+	bool idExists(const int checkID, const std::vector<Patient>& patients);
 
-	bool nameExist(const std::string& checkName, const std::vector<Patient>& patients);
+	bool isNameTaken(const std::string& checkName, const std::vector<Patient>& patients);
 
 	bool ageExist(const int checkAge, std::vector<Patient>& patients);
 
-	bool departmentValidInt1To4(const int& intValid);
+	bool isValidDepartment1To4(const int& intValid);
 }

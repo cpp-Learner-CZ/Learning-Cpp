@@ -49,3 +49,6 @@ Add 'Search patient' functionality
 
 ***0.1.2***  
 Add 'Filter patients' functionality
+
+***0.1.3***
+Improved boolean variable and method names. 

@@ -61,5 +61,5 @@ public:
 
 	std::string getDateOfAdmission() const;
 
-	void showPatientINFO() const;
+	void showPatientInfo() const;
 };

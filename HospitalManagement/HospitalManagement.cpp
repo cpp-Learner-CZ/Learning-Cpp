@@ -10,7 +10,7 @@
 
 std::vector<Patient> patients;
 
-bool programRun = true;
+bool isProgramRunning = true;
 
 void mainSwitch(const int& switchChoose) {
 	switch (switchChoose)
@@ -72,7 +72,7 @@ void mainSwitch(const int& switchChoose) {
 		break;
 
 	case 15:
-		programRun = false;
+		isProgramRunning = false;
 		break;
 
 	default:
@@ -84,7 +84,7 @@ void mainSwitch(const int& switchChoose) {
 
 int main()
 {
-	while (programRun)
+	while (isProgramRunning)
 	{
 		std::println("\n==== Hospital management v{} ====", appVersion);
 		std::println("1) Add patient");
@@ -100,7 +100,7 @@ int main()
 		mainSwitch(choose);
 	}
 
-	if (!programRun)
+	if (!isProgramRunning)
 	{
 		return 0;
 	}
